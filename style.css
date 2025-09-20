@@ -1,0 +1,57 @@
+/* ===== Base ===== */
+:root{
+  --text-color:#8c0f14;
+  --guest-font:'Great Vibes','Playfair Display',serif;
+  --body-font:'Playfair Display',serif;
+  --guest-default: clamp(26px, 3.2vw, 48px);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:var(--body-font);background:#f6efe5;color:#333;overflow-x:hidden}
+
+/* Curtains */
+.curtain{position:fixed;top:0;bottom:0;width:50%;z-index:50;pointer-events:none;
+  background:radial-gradient(circle at 50% 40%, #b30d12 0%, #a10c11 35%, #8c0f14 70%, #7a0d12 100%);
+  box-shadow:inset 0 0 60px rgba(0,0,0,.4);
+  animation:open 0.9s ease forwards;
+}
+.left{left:0}@keyframes open{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.right{right:0;animation-name:openR}@keyframes openR{from{transform:translateX(0)}to{transform:translateX(100%)}}
+
+/* Continuous pages */
+#pages{width:100%}
+.page{position:relative;width:100%;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+
+/* Image scaling: desktop = full height; mobile = full width */
+.img{display:block;object-fit:contain}
+@media (min-width: 768px){
+  .img{height:100vh;width:auto;max-width:100%}
+}
+@media (max-width: 767px){
+  .img{width:100%;height:auto}
+}
+
+/* Invitee block on first page only */
+.first #invitee-block{
+  position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
+  text-align:center;color:var(--text-color);pointer-events:none;user-select:none;
+}
+.first .label{font-weight:700; font-size: clamp(14px, 2.2vw, 22px); letter-spacing:.3px; margin-bottom:6px}
+.guest-name{
+  font-family:var(--guest-font);
+  font-weight:400; line-height:1.05; letter-spacing:.2px;
+  text-shadow:0 1px 0 rgba(255,255,255,.8), 0 2px 8px rgba(0,0,0,.08);
+  font-size:var(--guest-default);
+}
+
+/* Music button */
+#musicBtn{
+  position:fixed;right:14px;bottom:14px;z-index:60;border:none;border-radius:12px;
+  background:#ffffffcc;backdrop-filter:blur(6px);padding:10px 12px;cursor:pointer;font-size:16px;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+#musicBtn.off{opacity:.8}
+
+/* Petals canvas */
+#petals{position:fixed;inset:0;z-index:20;pointer-events:none}
